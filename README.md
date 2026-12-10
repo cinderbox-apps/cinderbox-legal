@@ -17,6 +17,7 @@ style.css               Shared style
 | App | Folder | Privacy policy URL |
 |-----|--------|--------------------|
 | 12V Solar Planner | `solar12v/` | https://cinderbox-apps.github.io/cinderbox-legal/solar12v/privacy.html |
+| Candle Pour Planner | `candle/` | https://cinderbox-apps.github.io/cinderbox-legal/candle/privacy.html |
 
 ## Adding an App
 
