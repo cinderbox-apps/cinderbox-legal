@@ -1,4 +1,5 @@
-// Pexo: delete the owner's account and the whole company from the web
+// Pexo: delete the owner's account and the whole company, or an account that
+// never had a company, from the web
 // (the out-of-app deletion path Google Play requires).
 //
 // Only the public project URL and publishable key are here; they are the
@@ -17,6 +18,7 @@
   var confirmForm = $("confirm");
   var statusEl = $("status");
   var password = "";
+  var accountOnly = false;
 
   function setStatus(text, isError) {
     statusEl.textContent = text;
@@ -69,21 +71,23 @@
         reset("Hesap bilgisi okunamadı, tekrar deneyin. / Could not read the account, try again.", true);
         return;
       }
-      if (!member.data) {
-        reset("Bu hesaba bağlı bir firma bulunamadı. / No company is linked to this account.", true);
-        return;
-      }
-      if (member.data.role !== "owner") {
+      accountOnly = !member.data;
+      if (member.data && member.data.role !== "owner") {
         reset("Bu işlemi sadece firma sahibi yapabilir. Personel hesabınızın silinmesi için firma sahibine başvurun. / Only the company owner can do this. Ask your company owner to delete your staff account.", true);
         return;
       }
 
-      var org = await client
-        .from("organizations")
-        .select("name")
-        .eq("id", member.data.organization_id)
-        .maybeSingle();
-      $("org-name").textContent = (org.data && org.data.name) || "-";
+      if (member.data) {
+        var org = await client
+          .from("organizations")
+          .select("name")
+          .eq("id", member.data.organization_id)
+          .maybeSingle();
+        $("org-name").textContent = (org.data && org.data.name) || "-";
+      }
+      $("org-line").hidden = accountOnly;
+      $("understood-company").hidden = accountOnly;
+      $("understood-account").hidden = !accountOnly;
 
       loginForm.hidden = true;
       confirmForm.hidden = false;
@@ -112,7 +116,7 @@
     setStatus("Siliniyor… / Deleting…");
     try {
       var result = await client.functions.invoke("delete-organization", {
-        body: { password: password, confirm: true }
+        body: { password: password, confirm: true, account_only: accountOnly }
       });
       if (result.error) {
         var message = "Silinemedi, tekrar deneyin. / Could not delete, try again.";
@@ -127,7 +131,9 @@
       password = "";
       $("password").value = "";
       confirmForm.hidden = true;
-      setStatus("Hesabınız ve firmanızın tüm verileri kalıcı olarak silindi. / Your account and all company data have been permanently deleted.");
+      setStatus(accountOnly
+        ? "Hesabınız kalıcı olarak silindi. / Your account has been permanently deleted."
+        : "Hesabınız ve firmanızın tüm verileri kalıcı olarak silindi. / Your account and all company data have been permanently deleted.");
       client.auth.signOut({ scope: "local" }).catch(function () {});
     } catch (e) {
       setStatus("Bağlantı hatası, tekrar deneyin. / Connection error, try again.", true);

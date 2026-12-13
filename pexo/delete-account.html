@@ -16,13 +16,14 @@
 
   <p>Bu sayfadan firma sahibi, uygulamayı açmadan kendi hesabını ve firmasının tüm verilerini silebilir. Aynı işlem uygulamada Ayarlar &gt; Hesabımı ve Firmamı Sil altında da vardır.</p>
   <ul>
-    <li>Silinenler: firma sahibinin hesabı, firmadaki tüm personel hesapları, müşteriler, adresler, işler, uygulama kayıtları, imzalar, PDF formlar, faturalar, tahsilatlar, ürün tanımları ve işlem kayıtları.</li>
+    <li>Silinenler: firma sahibinin hesabı, firmadaki tüm personel hesapları, müşteriler, adresler, işler, uygulama kayıtları, imzalar, PDF formlar, faturalar, ödemeler, ürün tanımları ve işlem kayıtları.</li>
     <li>Hiçbir veri saklanmaz. Silme işlemi geri alınamaz ve silinen veriden sorumluluk kabul edilmez. Yasal saklama süresi olan kayıtları (ör. faturalar) silmeden önce dışa aktarmak firmanın sorumluluğundadır.</li>
+    <li>Henüz firma kaydı olmayan hesap: yalnızca hesap silinir.</li>
     <li>Personel: kendi hesabını silemez. Personel hesabının silinmesi için firma sahibine başvurun.</li>
   </ul>
 
   <section lang="en">
-    <p class="meta">English: the owner of a Pexo company can delete their account and all of the company's data here, without opening the app (in the app: Ayarlar &gt; Hesabımı ve Firmamı Sil). Everything listed above is deleted permanently and nothing is kept. Staff: ask your company owner to have your staff account deleted. More in the <a href="privacy.html">privacy policy</a>.</p>
+    <p class="meta">English: the owner of a Pexo company can delete their account and all of the company's data here, without opening the app (in the app: Ayarlar &gt; Hesabımı ve Firmamı Sil). Everything listed above is deleted permanently and nothing is kept. An account without a company is deleted alone. Staff: ask your company owner to have your staff account deleted. More in the <a href="privacy.html">privacy policy</a>.</p>
   </section>
 
   <noscript><p class="error">Bu sayfa JavaScript gerektirir. / This page needs JavaScript.</p></noscript>
@@ -40,11 +41,12 @@
 
   <form id="confirm" class="card" hidden>
     <h2>2. Onayla / Confirm</h2>
-    <p>Firma / Company: <strong id="org-name"></strong></p>
+    <p id="org-line">Firma / Company: <strong id="org-name"></strong></p>
     <p class="error">Bu işlem geri alınamaz. / This cannot be undone.</p>
     <label class="check">
       <input id="understood" type="checkbox">
-      Firmamın tüm verilerinin ve hesabımın kalıcı olarak silineceğini ve geri alınamayacağını anladım.
+      <span id="understood-company">Firmamın tüm verilerinin ve hesabımın kalıcı olarak silineceğini ve geri alınamayacağını anladım.</span>
+      <span id="understood-account" hidden>Hesabımın kalıcı olarak silineceğini ve geri alınamayacağını anladım. / I understand that my account is deleted permanently.</span>
     </label>
     <div class="row">
       <button id="cancel-button" type="button" class="secondary">Vazgeç / Cancel</button>
