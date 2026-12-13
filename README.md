@@ -4,7 +4,7 @@ Privacy policies and terms for Cinderbox apps, published with GitHub Pages:
 
 https://cinderbox-apps.github.io/cinderbox-legal/
 
-This repository holds legal texts only. No app code, keys or build files.
+This repository holds legal texts and the Pexo account deletion page. No app code, secret keys or build files.
 
 ## Layout
 
@@ -12,12 +12,15 @@ This repository holds legal texts only. No app code, keys or build files.
 index.html              List of all apps and their documents
 style.css               Shared style
 <app-id>/privacy.html   Privacy policy of one app (English and Turkish)
+pexo/delete-account.*   Pexo account and data deletion page (Play "delete account" URL)
 ```
 
 | App | Folder | Privacy policy URL |
 |-----|--------|--------------------|
 | 12V Solar Planner | `solar12v/` | https://cinderbox-apps.github.io/cinderbox-legal/solar12v/privacy.html |
 | Candle Pour Planner | `candle/` | https://cinderbox-apps.github.io/cinderbox-legal/candle/privacy.html |
+| Pexo | `pexo/` | https://cinderbox-apps.github.io/cinderbox-legal/pexo/privacy.html |
+| Pexo account deletion | `pexo/` | https://cinderbox-apps.github.io/cinderbox-legal/pexo/delete-account.html |
 
 ## Adding an App
 

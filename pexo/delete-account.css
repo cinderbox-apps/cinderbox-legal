@@ -1,0 +1,35 @@
+.card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 20px 20px;
+  margin-top: 24px;
+}
+label { display: block; margin: 12px 0; }
+label.check { display: flex; gap: 8px; align-items: flex-start; }
+input[type="email"], input[type="password"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 8px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+button {
+  font: inherit;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #12355b;
+  color: #ffffff;
+  cursor: pointer;
+}
+button.secondary { background: transparent; color: var(--text); }
+button.danger { background: #c62828; border-color: #c62828; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.error { color: #c62828; }
+#status:empty { display: none; }
