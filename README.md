@@ -20,7 +20,7 @@ pexo/delete-account.*   Pexo account and data deletion page (Play "delete accoun
 | 12V Solar Planner | `solar12v/` | https://cinderbox-apps.github.io/cinderbox-legal/solar12v/privacy.html |
 | Candle Pour Planner | `candle/` | https://cinderbox-apps.github.io/cinderbox-legal/candle/privacy.html |
 | Pexo | `pexo/` | https://cinderbox-apps.github.io/cinderbox-legal/pexo/privacy.html |
-| Pexo account deletion | `pexo/` | https://cinderbox-apps.github.io/cinderbox-legal/pexo/delete-account.html |
+| Pexo Account Deletion | `pexo/` | https://cinderbox-apps.github.io/cinderbox-legal/pexo/delete-account.html |
 
 ## Adding an App
 

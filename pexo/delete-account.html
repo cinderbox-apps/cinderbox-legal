@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; connect-src https://oxkeibpejtxcqptudtvt.supabase.co; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Pexo – Hesap ve veri silme / Delete account and data</title>
+  <title>Pexo – Hesap ve Veri Silme / Delete Account and Data</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="delete-account.css">
 </head>
 <body>
 <main>
-  <h1>Pexo – Hesap ve veri silme</h1>
+  <h1>Pexo – Hesap ve Veri Silme</h1>
   <p class="meta">Uygulama: Pexo (com.cinderbox.pexo) · Geliştirici: Cinderbox</p>
 
-  <p>Bu sayfadan firma sahibi, uygulamayı açmadan kendi hesabını ve firmasının tüm verilerini silebilir. Aynı işlem uygulamada Ayarlar &gt; Hesabımı ve firmamı sil altında da vardır.</p>
+  <p>Bu sayfadan firma sahibi, uygulamayı açmadan kendi hesabını ve firmasının tüm verilerini silebilir. Aynı işlem uygulamada Ayarlar &gt; Hesabımı ve Firmamı Sil altında da vardır.</p>
   <ul>
     <li>Silinenler: firma sahibinin hesabı, firmadaki tüm personel hesapları, müşteriler, adresler, işler, uygulama kayıtları, imzalar, PDF formlar, faturalar, tahsilatlar, ürün tanımları ve işlem kayıtları.</li>
     <li>Hiçbir veri saklanmaz. Silme işlemi geri alınamaz ve silinen veriden sorumluluk kabul edilmez. Yasal saklama süresi olan kayıtları (ör. faturalar) silmeden önce dışa aktarmak firmanın sorumluluğundadır.</li>
@@ -22,20 +22,20 @@
   </ul>
 
   <section lang="en">
-    <p class="meta">English: the owner of a Pexo company can delete their account and all of the company's data here, without opening the app (in the app: Ayarlar &gt; Hesabımı ve firmamı sil). Everything listed above is deleted permanently and nothing is kept. Staff: ask your company owner to have your staff account deleted. More in the <a href="privacy.html">privacy policy</a>.</p>
+    <p class="meta">English: the owner of a Pexo company can delete their account and all of the company's data here, without opening the app (in the app: Ayarlar &gt; Hesabımı ve Firmamı Sil). Everything listed above is deleted permanently and nothing is kept. Staff: ask your company owner to have your staff account deleted. More in the <a href="privacy.html">privacy policy</a>.</p>
   </section>
 
   <noscript><p class="error">Bu sayfa JavaScript gerektirir. / This page needs JavaScript.</p></noscript>
 
   <form id="login" class="card" hidden>
-    <h2>1. Giriş yap / Sign in</h2>
+    <h2>1. Giriş Yap / Sign In</h2>
     <label>E-posta / E-mail
       <input id="email" type="email" autocomplete="username" required>
     </label>
     <label>Şifre / Password
       <input id="password" type="password" autocomplete="current-password" required>
     </label>
-    <button id="login-button" type="submit">Giriş yap / Sign in</button>
+    <button id="login-button" type="submit">Giriş Yap / Sign In</button>
   </form>
 
   <form id="confirm" class="card" hidden>
@@ -48,13 +48,13 @@
     </label>
     <div class="row">
       <button id="cancel-button" type="button" class="secondary">Vazgeç / Cancel</button>
-      <button id="delete-button" type="submit" class="danger" disabled>Kalıcı olarak sil / Delete permanently</button>
+      <button id="delete-button" type="submit" class="danger" disabled>Kalıcı Olarak Sil / Delete Permanently</button>
     </div>
   </form>
 
   <p id="status" role="status" aria-live="polite"></p>
 
-  <footer>© 2026 Cinderbox · <a href="privacy.html">Privacy Policy / Gizlilik Politikası</a> · <a href="../">All policies</a></footer>
+  <footer>© 2026 Cinderbox · <a href="privacy.html">Privacy Policy / Gizlilik Politikası</a> · <a href="../">All Policies</a></footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="delete-account.js"></script>
